@@ -4,13 +4,12 @@ import argparse
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SRC_DIR = REPO_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-from tricgc.config import build_config  # noqa: E402
-from tricgc.training import run_training  # noqa: E402
+from config import build_config
+from training import run_training
 
 
 def build_argparser() -> argparse.ArgumentParser:
