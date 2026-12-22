@@ -60,6 +60,16 @@ python scripts/predict.py \
     --smiles "CCO" "CC(=O)Oc1ccccc1C(=O)O" "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1" \
 ```
 
+### 3.Model Training
+```bash
+
+python scripts/train_binary.py \
+    --train-file data/traindata.xlsx \
+    --val-file data/valdata.xlsx \
+    --test-file data/testdata.xlsx \
+    --output-dir outputs
+```
+
 ## License
 
 
