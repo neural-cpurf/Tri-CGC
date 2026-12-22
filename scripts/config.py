@@ -1,10 +1,3 @@
-"""Central configuration for the Tri-CGC pipeline.
-
-This module is the single source of truth for paths, model hyperparameters,
-modality switches, and optional per-fold legacy overrides matching the
-original ``train_model_trimodal_with_test_0..9.py`` scripts.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -16,8 +9,9 @@ from typing import Optional, Tuple
 # Project layout
 # ---------------------------------------------------------------------------
 # src/tricgc/config.py -> parents[2] == repository root (AcuteToxicityPrediction/)
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATA_DIR = PROJECT_ROOT / "代码" / "datasets" / "10_fold_v2"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DATA_DIR = PROJECT_ROOT / "data"
+DEFAULT_MODEL_DIR = PROJECT_ROOT / "model"  
 DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
