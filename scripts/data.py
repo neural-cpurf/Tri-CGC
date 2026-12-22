@@ -1,5 +1,3 @@
-"""Raw table loading, SMILES canonicalization, and PyTorch Dataset construction."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,9 +9,9 @@ from rdkit import Chem
 from rdkit.Chem import MACCSkeys
 from torch.utils.data import Dataset
 
-from .config import Config
-from .models.graph import mol_to_graph
-from .utils import parse_ghs_category
+from config import Config
+from graph import mol_to_graph
+from utils import parse_ghs_category
 
 
 def load_table(path: str | Path) -> pd.DataFrame:
