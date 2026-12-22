@@ -6,12 +6,12 @@ A multimodal deep learning framework for predicting acute oral, dermal, and inha
 
 Toxicity prediction of pesticide molecules is a critical yet challenging task due to limited labeled data and complex structure-activity relationships. Tri-CGC addresses these challenges by:
 
-- **Three complementary modalities**: molecular graphs capture topological structure, SMILES sequences capture sequential chemical grammar, and MACCS fingerprints capture domain-specific substructure patterns.
+- **Three complementary views**: molecular graphs capture topological structure, SMILES sequences capture sequential chemical grammar, and MACCS fingerprints capture domain-specific substructure patterns.
 - **Customized Gate Control (CGC)**: extends the Multi-gate Mixture-of-Experts (MMoE) paradigm with shared experts per modality, task-specific experts, and dynamic gating networks.
 - **Residual expert networks**: each expert uses residual connections for stable gradient flow, allowing deeper architectures even with small datasets.
 - **Multi-task learning with uncertainty weighting**: jointly learns three toxicity endpoints (oral, dermal, inhalation) with learnable task weights.
 - **Robustness mechanisms**: modality dropout and fingerprint soft masking for improved generalization.
-![Model Structure](figures/model.png)
+![Model Structure](Figures/model.png)
 
 ## Dependencies
 
