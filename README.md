@@ -15,9 +15,9 @@ Toxicity prediction of pesticide molecules is a critical yet challenging task du
 
 ## Dependencies
 
-- Python ≥ 3.8
-- PyTorch ≥ 1.12
-- PyTorch Geometric ≥ 2.2
+- Python ≥ 3.9
+- PyTorch ≥ 2.0
+- PyTorch Geometric ≥ 2.3
 - RDKit ≥ 2025
 - pandas, numpy, scikit-learn
 - openpyxl 
@@ -49,20 +49,15 @@ The dataset should be an Excel (`.xlsx`) or CSV file with the following columns:
 - **SMILES**: canonical SMILES string of the compound
 - **GHS_oral / GHS_dermal / GHS_inhalation**: binary toxicity labels (0 = non-toxic, 1 = toxic). Use -1 for unknown/missing labels.
 
-### 2. Configure & Train
+### 2.Inference with Pretrained Weights
 
-Edit the `Config` class in [train_model_trimodal.py](scripts/train_model_trimodal.py#L55) to set your data paths:
-
-```python
-excel_path: str = [Traindata_Path]
-val_path: str = [Validatedata_Path]
-```
-
-Then run:
 
 ```bash
-cd scripts
-python train_model_trimodal.py
+
+python scripts/predict.py \
+    --model-path model/model.pth \
+    --train-file data/traindata.xlsx \
+    --smiles "CCO" "CC(=O)Oc1ccccc1C(=O)O" "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1" \
 ```
 
 ## License
