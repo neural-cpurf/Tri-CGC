@@ -1,5 +1,3 @@
-"""Training, evaluation, threshold calibration, and early-stopping logic."""
-
 from __future__ import annotations
 
 import json
@@ -13,8 +11,8 @@ import torch.optim as optim
 from sklearn.metrics import f1_score, matthews_corrcoef
 from torch_geometric.loader import DataLoader
 
-from .config import Config
-from .data import (
+from config import Config
+from data import (
     GraphSmilesDataset,
     calculate_class_weights,
     calculate_pos_weights,
@@ -22,23 +20,19 @@ from .data import (
     process_dataframe,
     process_multiclass_dataframe,
 )
-from .losses import MaskedBCEWithLogitsLoss, MaskedCrossEntropyLoss, MaskedOrdinalCostLoss
-from .metrics import (
+from losses import MaskedBCEWithLogitsLoss, MaskedCrossEntropyLoss, MaskedOrdinalCostLoss
+from metrics import (
     calculate_metrics_dict,
     calculate_multiclass_metrics_dict,
     find_optimal_threshold,
     sigmoid_probs,
     softmax_probs,
 )
-from .models import (
-    FingerprintMLP,
-    GATv2,
-    Prediction_model,
-    SmilesTextCNN,
-    SmilesTokenizer,
-    UncertaintyWeighting,
-)
-from .utils import ignore_warnings, set_seed, silence_rdkit_logs
+from fingerprint import FingerprintMLP
+from graph import GATv2
+from cgc import Prediction_model, UncertaintyWeighting
+from smiles import SmilesTextCNN, SmilesTokenizer
+from utils import ignore_warnings, set_seed, silence_rdkit_logs
 
 
 # ===========================================================================
