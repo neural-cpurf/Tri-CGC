@@ -1,40 +1,3 @@
-"""Run acute toxicity inference using a trained binary Tri-CGC checkpoint (.pth).
-
-Features
---------
-1. Automatically inspects the checkpoint ``state_dict`` to infer enabled
-   modalities (graph / smiles / fp), TextCNN kernel sizes, expert counts, and
-   output dimensions — works seamlessly with both newly trained checkpoints
-   and legacy checkpoints (including fold 3's 5-kernel layout or single-modality
-   checkpoints).
-2. Supports two input modes:
-   - ``--smiles``: predict directly on one or more SMILES passed on CLI.
-   - ``--input-file``: batch-predict on an Excel/CSV/TSV table (defaults to
-     ``代码/datasets/10_fold_v2/testdata.xlsx`` when neither is specified),
-     preserving all original columns and row alignment even if invalid SMILES
-     are present.
-3. Automatically computes and prints evaluation metrics (AUC/ACC/F1/MCC/etc.)
-   when ground-truth binary label columns are present in ``--input-file``.
-
-Usage examples
---------------
-# 1. Predict directly on SMILES strings using fold-2 checkpoint
-python scripts/predict.py --fold 2 \
-    --model-path 代码/scripts/model/2_fold_best_model_trimodel_cgc.pth \
-    --smiles "CCO" "CC(=O)Oc1ccccc1C(=O)O" "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1"
-
-# 2. Batch-predict on testdata.xlsx and save predictions to Excel
-python scripts/predict.py --fold 2 \
-    --model-path 代码/scripts/model/2_fold_best_model_trimodel_cgc.pth \
-    --input-file 代码/datasets/10_fold_v2/testdata.xlsx \
-    --output-file outputs/predictions/fold2_test_predictions.xlsx
-
-# 3. Predict with custom per-task thresholds and gate contribution analysis
-python scripts/predict.py --fold 2 \
-    --model-path 代码/scripts/model/2_fold_best_model_trimodel_cgc.pth \
-    --thresholds 0.50,0.45,0.50 --gate-analysis
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -50,17 +13,16 @@ import torch
 from rdkit import Chem
 from torch_geometric.loader import DataLoader
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-SRC_DIR = REPO_ROOT / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-from tricgc.config import Config, build_config  # noqa: E402
-from tricgc.data import GraphSmilesDataset, load_table, process_dataframe  # noqa: E402
-from tricgc.metrics import calculate_metrics_dict, sigmoid_probs  # noqa: E402
-from tricgc.models import SmilesTokenizer  # noqa: E402
-from tricgc.training import build_model, print_gate_analysis  # noqa: E402
-from tricgc.utils import ignore_warnings, set_seed, silence_rdkit_logs  # noqa: E402
+from config import Config, PROJECT_ROOT, build_config
+from data import GraphSmilesDataset, load_table, process_dataframe
+from metrics import calculate_metrics_dict, sigmoid_probs
+from smiles import SmilesTokenizer
+from training import build_model, print_gate_analysis
+from utils import ignore_warnings, set_seed, silence_rdkit_logs
 
 
 def infer_config_from_state_dict(state_dict: dict, cfg: Config) -> tuple[Config, int | None]:
